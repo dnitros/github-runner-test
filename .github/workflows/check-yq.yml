@@ -1,0 +1,17 @@
+name: check-yq
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  check-yq:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Verify yq is installed
+        run: |
+          if ! command -v yq; then
+            echo "::error::yq is not installed on this runner"
+            exit 1
+          fi
+          yq --version
